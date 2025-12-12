@@ -1,14 +1,9 @@
 from fastapi import FastAPI
 
-from app.routers import router
+from app.routers import health_router, phone_router
 
 
 app = FastAPI(title="Phone-Address Service")
 
-app.include_router(router)
-
-
-@app.get("/")
-async def main():
-    """Приветственный эндпоинт"""
-    return {"message": "Hello, user!"}
+app.include_router(health_router.router)
+app.include_router(phone_router.router)

@@ -1,14 +1,15 @@
 import os
 from redis.asyncio import from_url
+from redis import Redis
 
 
 REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6379/0")
 
 _redis = None
 
-async def get_redis():
+async def get_redis() -> Redis:
     """
-    Получение глобального клиента Redis.
+    Возвращает глобальный асинхронный клиент Redis.
     Returns:
         Асинхронный клиент Redis.
     Notes:

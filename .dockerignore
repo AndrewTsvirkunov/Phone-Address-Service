@@ -1,6 +1,9 @@
 .venv
 .idea
 
+tests/
+pytest.ini
+
 __pycache__/
 *.py[cod]
 
